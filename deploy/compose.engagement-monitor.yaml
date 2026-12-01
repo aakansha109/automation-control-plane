@@ -1,0 +1,23 @@
+# OPTIONAL test-only override. Enable only after setting ENGAGEMENT_APIFY_TOKEN_HOST
+# to a root-owned 0600 file via shell environment. Never include tokens in ZIP.
+# Combine this with compose.final-test.yaml plus existing Gmail/Publisher overrides.
+services:
+  api:
+    environment:
+      APIFY_TOKEN_FILE: /run/secrets/public_apify_token
+    volumes:
+      - ${ENGAGEMENT_APIFY_TOKEN_HOST:?Set a private absolute path to token file}:/run/secrets/public_apify_token:ro,z
+
+  engagement_monitor:
+    build: ./backend
+    command: ["python", "-m", "app.linkedin_engagement_monitor"]
+    env_file: .env.lab
+    environment:
+      APIFY_TOKEN_FILE: /run/secrets/public_apify_token
+      ENGAGEMENT_SCHEDULER_ENABLED: "1"
+      ENGAGEMENT_MAX_SCANS_PER_DAY: "10"
+    volumes:
+      - ${ENGAGEMENT_APIFY_TOKEN_HOST:?Set a private absolute path to token file}:/run/secrets/public_apify_token:ro,z
+    depends_on:
+      db:
+        condition: service_healthy

@@ -1,0 +1,6 @@
+[Unit]
+Description=Refresh automation integration host status
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/automation-control/deploy/integration_status.py

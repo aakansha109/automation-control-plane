@@ -1,0 +1,7 @@
+services:
+  api:
+    environment:
+      LINKEDIN_LAB_TOKEN_FILE: /run/secrets/linkedin_access_token
+      LINKEDIN_API_VERSION: "202610"
+    volumes:
+      - /path/to/private/credentials/access.token:/run/secrets/linkedin_access_token:ro,Z

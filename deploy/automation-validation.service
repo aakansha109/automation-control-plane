@@ -1,0 +1,8 @@
+[Unit]
+Description=Automation Control Plane synthetic end-to-end validation
+After=automation-control.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/automation-control/deploy/nightly_validate.py
+TimeoutStartSec=300

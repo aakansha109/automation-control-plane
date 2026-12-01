@@ -1,0 +1,6 @@
+services:
+  web:
+    volumes:
+      - ./frontend/Caddyfile.ip:/etc/caddy/Caddyfile:ro
+      - ./certbot-webroot:/var/www/certbot:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro

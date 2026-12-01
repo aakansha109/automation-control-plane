@@ -1,0 +1,12 @@
+# OPTIONAL: Enable only after inspecting hosts paths and testing this merged release.
+# For production, combine with original compose.yaml and compose.ip.yaml.
+# Does NOT change the Caddy port/hostname, PostgreSQL volume, or existing services.
+services:
+  api:
+    environment:
+      LINKEDIN_LAB_TOKEN_FILE: /run/secrets/linkedin_access_token
+      LINKEDIN_API_VERSION: ${LINKEDIN_API_VERSION:-202610}
+      LINKEDIN_DIGEST_GMAIL_VAULT: /linkedin-gmail-private
+    volumes:
+      - ${LINKEDIN_ACCESS_TOKEN_FILE:?Configure private LinkedIn token host file}:/run/secrets/linkedin_access_token:ro,Z
+      - ${LINKEDIN_NOTIFICATION_GMAIL_VAULT_DIR:?Configure private Gmail vault host dir}:/linkedin-gmail-private:ro,Z

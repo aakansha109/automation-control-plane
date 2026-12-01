@@ -1,0 +1,8 @@
+[Unit]
+Description=Renew Automation Control Plane IP certificate
+After=network-online.target automation-control.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/renew-automation-ip-certificate

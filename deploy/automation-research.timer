@@ -1,0 +1,11 @@
+[Unit]
+Description=Check dashboard research queue
+
+[Timer]
+OnBootSec=10s
+OnUnitActiveSec=10s
+AccuracySec=1s
+Unit=automation-research.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,6 @@
+services:
+  api:
+    environment:
+      LINKEDIN_DIGEST_GMAIL_VAULT: /linkedin-gmail-private
+    volumes:
+      - /path/to/private/credentials/gmail-vault-notifications:/linkedin-gmail-private:ro,Z

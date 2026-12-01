@@ -1,0 +1,48 @@
+services:
+  db:
+    image: docker.io/library/postgres:16-alpine
+    env_file: .env.lab
+    environment:
+      POSTGRES_DB: automation
+      POSTGRES_USER: automation
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U automation -d automation"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    env_file: .env.lab
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - media_data:/media
+      - research_data:/research-queue
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.worker"]
+    env_file: .env.lab
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - media_data:/media
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:18080:80"
+    volumes:
+      - ./deploy/Caddyfile.linkedin-lab:/etc/caddy/Caddyfile:ro,Z
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  media_data:
+  research_data:

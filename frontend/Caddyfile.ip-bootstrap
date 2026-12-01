@@ -1,0 +1,10 @@
+http://{$PUBLIC_HOST} {
+    @challenge path /.well-known/acme-challenge/*
+    handle @challenge {
+        root * /var/www/certbot
+        file_server
+    }
+    handle {
+        respond "Certificate setup in progress" 200
+    }
+}

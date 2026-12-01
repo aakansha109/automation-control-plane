@@ -1,0 +1,33 @@
+{
+    default_sni {$PUBLIC_HOST}
+}
+
+http://{$PUBLIC_HOST} {
+    @challenge path /.well-known/acme-challenge/*
+    handle @challenge {
+        root * /var/www/certbot
+        file_server
+    }
+    handle {
+        redir https://{$PUBLIC_HOST}{uri} permanent
+    }
+}
+
+https://{$PUBLIC_HOST} {
+    tls /etc/letsencrypt/live/{$PUBLIC_HOST}/fullchain.pem /etc/letsencrypt/live/{$PUBLIC_HOST}/privkey.pem
+    encode zstd gzip
+    @api path /api/*
+    handle @api {
+        reverse_proxy api:8000
+    }
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy strict-origin-when-cross-origin
+        X-Frame-Options DENY
+    }
+}

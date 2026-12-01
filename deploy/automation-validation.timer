@@ -1,0 +1,10 @@
+[Unit]
+Description=Repeat Automation Control Plane validation overnight
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+Unit=automation-validation.service
+
+[Install]
+WantedBy=timers.target

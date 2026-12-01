@@ -1,0 +1,17 @@
+[Unit]
+Description=Automation Control Plane on Podman Compose
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=/home
+ConditionPathExists=/opt/automation-control/.env
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/automation-control
+ExecStart=/usr/bin/podman-compose -f compose.yaml -f compose.ip.yaml up -d --no-build
+ExecStop=/usr/bin/podman-compose -f compose.yaml -f compose.ip.yaml down
+TimeoutStartSec=0
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+services:
+  api:
+    volumes:
+      - /root/automation-control-gmail-dev/private:/gmail-private:ro,Z
+    environment:
+      GMAIL_DEMO_VAULT: /gmail-private

@@ -1,0 +1,7 @@
+[Unit]
+Description=Process dashboard public-source research requests
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/automation-control/deploy/research_worker.py
+TimeoutStartSec=300

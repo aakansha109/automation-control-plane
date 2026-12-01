@@ -1,0 +1,6 @@
+services:
+  api:
+    environment:
+      GMAIL_DEMO_VAULT: /gmail-private
+    volumes:
+      - /home/.automation-containers/acfinaltest-secrets/gmail-demo:/gmail-private:ro,Z

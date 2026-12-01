@@ -1,0 +1,9 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+SQLAlchemy==2.0.40
+psycopg[binary]==3.2.6
+pydantic==2.11.3
+cryptography==44.0.2
+
+google-auth==2.40.3
+requests==2.32.3
